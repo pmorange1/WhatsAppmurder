@@ -4,12 +4,12 @@ from pathlib import Path
 
 # Fill in each player's phone number in E.164 format (e.g., "+447...")
 PLAYERS = [
-    {"name": "Sophie Bowell", "phone": ""},
-    {"name": "Georgie Hanks", "phone": ""},
-    {"name": "Sam Alexander", "phone": ""},
-    {"name": "Laura Smith", "phone": ""},
-    {"name": "Pip Orange", "phone": ""},
-    {"name": "Ben Jones", "phone": ""},
+    {"name": "Sophie Bowell", "phone": "+447473747444"},
+    {"name": "Georgie Hanks", "phone": "+447702176191"},
+    {"name": "Sam Alexander", "phone": "+447825987994"},
+    {"name": "Laura Smith", "phone": "+447738280587"},
+    {"name": "Pip Orange", "phone": "+447585513619"},
+    {"name": "Ben Jones", "phone": "+447824398362"},
 ]
 
 MY_NAME = "Pip Orange"
