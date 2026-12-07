@@ -1,22 +1,42 @@
-# The Cotswolds Weekend Audit — Game Package
+# The Audit — Game Master Edition (swappable cases, role abilities)
 
-A spoiler-free 5-day WhatsApp murder mystery toolkit for 6 players (`Sophie Bowell`, `Georgie Hanks`, `Sam Alexander`, `Laura Smith`, `Pip Orange`, `Ben Jones`) where setup, IDs, and roles are randomized so you can play blind alongside everyone else.
+A 5-day WhatsApp murder mystery for **5 or 6 investigators + the Archivist (you)**.
+The scripts prepare everything; you send it by hand.
 
-## Package Contents
-- `blind_setup.py` — Shuffles players, Smart-Lock IDs (`#1`–`#6`), and blind roles (`role_a`–`role_f`). Writes `game_packets.json`, `day5_solution_key.json`, and `my_dossier_only.txt`.
-- `generate_blind_intel.py` — Randomly pairs ID-to-name matches and timeline/side-crime clues into `private_intel_drops.json`.
-- `build_master_schedule.py` — Merges public drops, initial dossiers, and private intel drops into a sorted `master_schedule.json`.
-- `build_day5_reveal.py` — Dynamically builds `day5_reveal_message.txt` from `day5_solution_key.json` and appends the `21:00` Day 5 reveal to `master_schedule.json`.
-- `dispatch_due_batch.py` — Filters unsent drops up to a cutoff timestamp, updates `sent_drops.json`, and formats copy-pasteable text in `due_now_formatted.txt`.
-- `reset_game_run.py` — Resets `sent_drops.json` and deletes stale output files from previous runs.
-- `start_fresh_game.py` — Runs `reset_game_run()`, `build_blind_game()`, `build_blind_intel_drops()`, and `merge_schedule()` in sequence.
-- `wrap_up_day5.py` — Runs `build_day5_reveal()` to prepare and schedule the Day 5 `21:00` reveal.
-- `finalize_and_dispatch_day5.py` — Runs `wrap_up_day5()` followed by `dispatch_due_batch()`.
-- `SCORING_AND_REVEAL.md` — Day 5 scoring rubric, tally checklist, and reveal text reference.
+## What's new
+- **Swappable cases.** 4 ready-made stories: `cotswolds`, `chalet`, `wedding`, `offsite`. Same evidence engine, different victim, venue, rooms, poison and motive. Make your own (e.g. your friend group, with in-jokes): see `CASE_GUIDE.md`.
+- **Role abilities.** Every investigator has one daily and one once-per-game power. Players DM you `ABILITY <key>`; you run one command and paste the reply. Results are system-true, so your allegiance can't bend them. Full list in `ABILITIES.md`.
+- **Day 3 twist.** One true public clue per run (Wi-Fi gap length, coaster timing, or glove fibre age).
+- **Cold open** per case in the Day 1 briefing.
 
-## Quick Start
-1. Open `blind_setup.py` and add each player's phone number in `+44...` format inside `PLAYERS`.
-2. Run `python start_fresh_game.py` to reset prior artifacts and generate a fresh blind run.
-3. Read **only** `my_dossier_only.txt`—avoid opening `game_packets.json` or `day5_solution_key.json` until Day 5 at `21:00`.
-4. Run `python dispatch_due_batch.py` whenever you are ready to pull unsent due drops into `due_now_formatted.txt` and record them in `sent_drops.json`.
-5. At the end of Day 5 (`21:00`), run `python finalize_and_dispatch_day5.py` to build and format the final reveal.
+## Setup (5 min)
+1. Edit `game_config.py`: phone numbers (`+44...`), `ARCHIVIST_NAME`, `START_DATE`. Add a 7th player for a 6-investigator game.
+2. `python start_fresh_game.py --list-cases` then `python start_fresh_game.py --case wedding` (add `--variant vengeful` to choose your allegiance).
+3. Read `archivist_master_file.txt`: the truth, who holds what, abilities and the twist.
+4. Optional: `python selftest.py` (checks 2,000 random runs across all cases).
+
+## During the game
+| Task | Command |
+| :-- | :-- |
+| See what's next | `python dispatch_due_batch.py --next` |
+| Collect drops due now | `python dispatch_due_batch.py` (or `--preview` to not mark sent) |
+| Resolve an ability | `python ability.py use "Name" trace "#3"` (add `--preview` to test) |
+| A player's abilities | `python ability.py list "Name"` |
+| Office-hours limit | `python office_hours.py ask "Name"` |
+| Day 5 reveal | `python finalize_and_dispatch_day5.py` |
+
+DMs include a tap-to-send WhatsApp link when the player's phone is set.
+
+## Evidence that varies per run
+| Clue | Can belong to |
+| :-- | :-- |
+| Phone left upstairs Wi-Fi | killer, checker, router, or the second Door 2 typist |
+| Silicone coaster | killer, kitty thief (planted), checker or skimmer |
+| Torn glove finger | kitty thief, killer (plant), router (plant) |
+| Zero-tap ID | always the router; a second ID sometimes has one tap |
+| Door 2 at 23:10 | checker plus the skimmer, the kitty thief, or the killer (scouting) |
+
+Guard rail: never more than two of the three tells point at the killer in one run.
+
+## Files
+`game_config.py` · `cases/` (case packs) · `skin.py` · `scenario.py` · `dossiers.py` · `abilities.py` · `ability.py` · `archivist.py` · `case_tools.py` · `blind_setup.py` · `generate_blind_intel.py` · `build_master_schedule.py` · `build_day5_reveal.py` · `dispatch_due_batch.py` · `office_hours.py` · `reset_game_run.py` · `start_fresh_game.py` · `wrap_up_day5.py` · `finalize_and_dispatch_day5.py` · `selftest.py` · `SCORING_AND_REVEAL.md`
